@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belledú Make up | Maquillaje y peinado</title>
+<meta name="description" content="Maquillaje y peinado para novias, graduaciones y eventos en Belledú Studio. Descubre tu subtono y reserva por WhatsApp.">
+<meta property="og:title" content="Belledú Make up | Maquillaje y peinado">
+<meta property="og:description" content="Maquillaje y peinado para novias, graduaciones y eventos en Belledú Studio. Descubre tu subtono y reserva por WhatsApp.">
+<meta name="theme-color" content="#dba49a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 183 185'%3E%3Crect x='-30' y='-30' width='183' height='185' rx='40' fill='%233b4146'/%3E%3Cpath fill='%238fa1ae' fill-rule='evenodd' d='M0 0H82C103 0 118 14 118 33C118 43 114 51 107 56C117 62 123 73 123 87C123 108 107 125 84 125H0ZM25 21H80C88 21 92 27 92 33C92 40 88 46 80 46H42V67H80C91 67 98 76 98 86C98 97 91 104 80 104H25Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@300;400&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261229">
+<script defer src="main.js?v=20261229"></script>
+</head>
+<body class="mk" data-page="makeup">
+<a class="skip" href="#main">Ir al contenido</a>
+<nav class="nav" aria-label="Principal"><a class="logo" href="index.html" aria-label="Belledú Studio, inicio"><svg viewBox="0 0 123 125" fill="#7d3a26" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H82C103 0 118 14 118 33C118 43 114 51 107 56C117 62 123 73 123 87C123 108 107 125 84 125H0ZM25 21H80C88 21 92 27 92 33C92 40 88 46 80 46H42V67H80C91 67 98 76 98 86C98 97 91 104 80 104H25Z"/></svg><span>Belledú<br>Studio</span></a><a href="index.html">Salón</a><a class="hide" href="#looks">Looks</a><a class="hide" href="#subtono">Tu subtono</a><a class="btn" href="#reservar">Reservar</a></nav>
+<main id="main">
+<section class="paint"><img class="face" src="assets/img/piel.webp" alt="Mujer con maquillaje luminoso y natural sobre fondo rosa"><canvas id="lienzo" aria-hidden="true"></canvas>
+<div class="in"><h1>Make up para que te mires dos veces</h1>
+<p class="lead">Maquillaje y peinado para tu boda, tu grado o ese viernes que lo merece.</p>
+<div class="play"><p>Elige un labial y pinta la pantalla: <span id="labial" aria-live="polite">Rojo cereza</span></p><div class="lips"><button type="button" class="lip" data-c="#a3122a" aria-label="Rojo cereza" aria-pressed="true" style="--c:#a3122a"></button><button type="button" class="lip" data-c="#b4506a" aria-label="Rosa malva" aria-pressed="false" style="--c:#b4506a"></button><button type="button" class="lip" data-c="#a8452c" aria-label="Terracota" aria-pressed="false" style="--c:#a8452c"></button><button type="button" class="lip" data-c="#b87668" aria-label="Nude rosado" aria-pressed="false" style="--c:#b87668"></button><button type="button" class="lip" data-c="#5d1f3a" aria-label="Ciruela" aria-pressed="false" style="--c:#5d1f3a"></button></div></div>
+<div class="cta" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px"><a class="btn" href="#reservar">Reservar mi make up</a><button type="button" class="chip" id="borrar" hidden>Limpiar</button></div>
+</div></section>
+<section class="band look" id="looks"><div class="in"><div><h2>Abre el estuche</h2><p class="lead">Cada ocasión tiene su paleta. Toca una y mira por dónde podríamos empezar.</p>
+<div class="chips" id="ocasion"></div><p class="say" id="dice"></p><a class="link" id="pedir" href="https://wa.me/593997342939">Quiero este look</a></div>
+<div class="compact"><div class="lid"><div><svg viewBox="0 0 123 125" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H82C103 0 118 14 118 33C118 43 114 51 107 56C117 62 123 73 123 87C123 108 107 125 84 125H0ZM25 21H80C88 21 92 27 92 33C92 40 88 46 80 46H42V67H80C91 67 98 76 98 86C98 97 91 104 80 104H25Z"/></svg></div></div><div class="tray" id="pans"><div class="pan"></div><div class="pan"></div><div class="pan"></div><div class="pan"></div></div><div class="names" id="nombres"></div></div></div></section>
+<section class="band under dark" id="subtono"><div class="in"><div><h2>¿Cuál es tu subtono?</h2><p class="lead">Tres respuestas con luz natural y sabrás qué labiales te favorecen más.</p>
+<fieldset data-q="1"><legend>Las venas de tu muñeca se ven</legend><div class="chips"><button type="button" class="chip" data-v="f" aria-pressed="false">Azules o moradas</button><button type="button" class="chip" data-v="c" aria-pressed="false">Verdosas</button><button type="button" class="chip" data-v="n" aria-pressed="false">De los dos</button></div></fieldset>
+<fieldset data-q="2"><legend>La joyería que más te ilumina</legend><div class="chips"><button type="button" class="chip" data-v="f" aria-pressed="false">Plateada</button><button type="button" class="chip" data-v="c" aria-pressed="false">Dorada</button><button type="button" class="chip" data-v="n" aria-pressed="false">Las dos</button></div></fieldset>
+<fieldset data-q="3"><legend>Con el sol, tu piel</legend><div class="chips"><button type="button" class="chip" data-v="f" aria-pressed="false">Se pone roja</button><button type="button" class="chip" data-v="c" aria-pressed="false">Se broncea</button><button type="button" class="chip" data-v="n" aria-pressed="false">Primero roja, luego bronceada</button></div></fieldset>
+</div><div class="res" aria-live="polite"><h3 id="rt">Responde y aparece aquí</h3><p id="rp">Mientras tanto, estos tres tonos suelen quedarle bien a casi todas.</p><div class="smear" id="rs"></div></div></div></section>
+<section class="band prep"><div class="in"><img src="assets/img/novia.webp" alt="Peinado de novia semirrecogido con tocado de perlas" loading="lazy"><div><h2>Para que te dure hasta la última canción</h2><ul>
+<li><b>Llega con la piel limpia e hidratada</b>Sin base ni bloqueador con color. La piel preparada sostiene mejor el maquillaje.</li>
+<li><b>Ponte algo que se abra por delante</b>Una camisa o bata, para no pasar nada por la cabeza al vestirte.</li>
+<li><b>Trae fotos del vestido y de lo que te gusta</b>También de lo que no te gusta. Ayuda igual o más.</li>
+<li><b>Si eres novia, haz una prueba antes</b>Así el día de la boda ya sabes exactamente cómo te vas a ver.</li></ul></div></div></section>
+<section class="band book" id="reservar">
+<div class="in">
+<form id="cita"><h2>Reserva tu make up</h2>
+<fieldset><legend>¿Qué te quieres hacer?</legend><div class="chips"><button type="button" class="chip" data-g="servicio" aria-pressed="true">Maquillaje</button><button type="button" class="chip" data-g="servicio" aria-pressed="false">Maquillaje y peinado</button><button type="button" class="chip" data-g="servicio" aria-pressed="false">Novia</button><button type="button" class="chip" data-g="servicio" aria-pressed="false">Peinado</button></div></fieldset>
+<fieldset><legend>¿Para cuándo?</legend><div class="chips"><button type="button" class="chip" data-g="dia" aria-pressed="true">Esta semana</button><button type="button" class="chip" data-g="dia" aria-pressed="false">La próxima semana</button><button type="button" class="chip" data-g="dia" aria-pressed="false">Este mes</button><button type="button" class="chip" data-g="dia" aria-pressed="false">Tengo una fecha de evento</button></div></fieldset>
+<fieldset><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="given-name" maxlength="40"></fieldset></form>
+<div class="msg dark"><p id="mensaje" aria-live="polite">Hola Belledú, quiero reservar una cita.</p><a class="btn lt" id="enviar" href="https://wa.me/593997342939">Enviar por WhatsApp</a></div>
+</div>
+<div class="in place" id="ubicacion">
+<div><h3>Dónde estamos</h3><p>Edificio Gaia, oficina 32</p><a class="link" href="https://maps.app.goo.gl/XTUNvtvEtf6ZL95UA">Cómo llegar</a></div>
+<div><h3>Llámanos</h3><p>Llamadas y WhatsApp</p><a class="link" href="tel:+593997342939">099 734 2939</a></div>
+<div><h3>Míranos trabajar</h3><p>Resultados y testimonios en Instagram</p><a class="link" href="https://www.instagram.com/belledumakeup/">@belledumakeup</a></div>
+</div></section>
+</main>
+<footer class="dark"><div class="in"><a class="logo" href="index.html" aria-label="Belledú Studio, inicio"><svg viewBox="0 0 123 125" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H82C103 0 118 14 118 33C118 43 114 51 107 56C117 62 123 73 123 87C123 108 107 125 84 125H0ZM25 21H80C88 21 92 27 92 33C92 40 88 46 80 46H42V67H80C91 67 98 76 98 86C98 97 91 104 80 104H25Z"/></svg><span>Belledú<br>Studio</span></a><a href="index.html">Salón</a><a href="maquillaje.html">Make up</a><a href="https://www.instagram.com/belledustudio/">@belledustudio</a><a href="https://www.instagram.com/belledumakeup/">@belledumakeup</a></div></footer>
+</body>
+</html>
