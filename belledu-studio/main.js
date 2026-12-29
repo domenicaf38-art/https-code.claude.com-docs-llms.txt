@@ -121,20 +121,22 @@
   /* Make up: pintar la pantalla con labial */
   function paint() {
     var c = $('#lienzo'); if (!c) return;
-    var lips = $$('.lip'), col = lips[0].dataset.c, box = $('.paint'), p = null, strokes = [], f, wipe = $('#borrar');
-    // trazo cremoso: hebras paralelas de brillo variable
-    function seg(s, a, b) {
-      var x = f.x, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, base = rgb(s.c);
-      x.lineCap = 'round';
-      x.strokeStyle = css(base, .95); x.lineWidth = 30; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
-      a = [a[0] - dx / L * 17, a[1] - dy / L * 17]; // cubre el remate del tramo anterior
-      for (var i = -7; i <= 7; i++) {
-        var r = rnd(i + 20), o = i * 2.2;
-        x.strokeStyle = css(mix(base, r > .5 ? [255, 235, 230] : [40, 0, 10], .1 + .24 * r), .5); x.lineWidth = 1 + r * 2;
-        x.beginPath(); x.moveTo(a[0] + nx * o, a[1] + ny * o); x.lineTo(b[0] + nx * o, b[1] + ny * o); x.stroke();
+    var lips = $$('.lip'), col = lips[0].dataset.c, box = $('.paint'), p = null, due = 0, strokes = [], f, wipe = $('#borrar');
+    // pincelada continua: cuerpo, sombra abajo a la derecha y brillo arriba a la izquierda
+    function run(s) {
+      var x = f.x, c = rgb(s.c), q = s.p;
+      function line(o, w, col) {
+        x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(q[0][0] + o, q[0][1] + o);
+        for (var i = 1; i < q.length - 1; i++) x.quadraticCurveTo(q[i][0] + o, q[i][1] + o, (q[i][0] + q[i + 1][0]) / 2 + o, (q[i][1] + q[i + 1][1]) / 2 + o);
+        var e = q[q.length - 1]; x.lineTo(e[0] + o + .1, e[1] + o); x.stroke();
       }
+      x.lineCap = x.lineJoin = 'round';
+      line(1.5, 32, css(mix(c, [30, 0, 10], .45)));
+      line(-.5, 29, css(c));
+      line(-3, 17, css(mix(c, [255, 200, 200], .14)));
+      line(-6, 4, css(mix(c, [255, 240, 238], .55)));
+      line(-1, 1.5, css(mix(c, [255, 240, 238], .25)));
     }
-    function run(s) { for (var i = 1; i < s.p.length; i++) seg(s, s.p[i - 1], s.p[i]); }
     function all() { f = fit(c); f.x.clearRect(0, 0, f.w, f.h); strokes.forEach(run); }
     // trazo de bienvenida
     function hello() {
@@ -144,7 +146,7 @@
     }
     var at = function (e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     box.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; p = { c: col, p: [at(e)] }; strokes.push(p); if (e.pointerType === 'mouse') e.preventDefault(); wipe.hidden = false; });
-    addEventListener('pointermove', function (e) { if (!p) return; var q = at(e), l = p.p[p.p.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) < 5) return; p.p.push(q); seg(p, l, q); });
+    addEventListener('pointermove', function (e) { if (!p) return; var q = at(e), l = p.p[p.p.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) < 5) return; p.p.push(q); if (!due) due = requestAnimationFrame(function () { due = 0; all(); }); });
     ['pointerup', 'pointercancel'].forEach(function (n) { addEventListener(n, function () { p = null; }); });
     wipe.addEventListener('click', function () { strokes = []; all(); wipe.hidden = true; });
     lips.forEach(function (b) { b.addEventListener('click', function () { press(lips, b); col = b.dataset.c; $('#labial').textContent = b.getAttribute('aria-label'); if (wipe.hidden) hello(); }); });
